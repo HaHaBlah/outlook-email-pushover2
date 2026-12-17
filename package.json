@@ -1,0 +1,26 @@
+{
+  "name": "outlook-email-pushover2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI email triage for Cloudflare Email Routing — pushes only urgent mail to Pushover.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "secrets": "echo 'Run: npx wrangler secret put PUSHOVER_APP_TOKEN && npx wrangler secret put PUSHOVER_USER_KEY'",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "postal-mime": "^4.2.1"
+  }
+}

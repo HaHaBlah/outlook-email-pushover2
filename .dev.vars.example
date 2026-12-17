@@ -1,0 +1,10 @@
+# Local development only — never commit this file.
+# Copy to .dev.vars and fill in real values.
+# In production these are set with `wrangler secret put` instead.
+
+PUSHOVER_APP_TOKEN=your_pushover_application_token
+PUSHOVER_USER_KEY=your_pushover_user_key
+
+# Optional overrides
+# AI_MODELS=@cf/meta/llama-3.3-70b-instruct-fp8-fast
+# AI_GATEWAY_ID=email-triage

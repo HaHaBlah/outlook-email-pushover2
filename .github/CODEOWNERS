@@ -1,0 +1,21 @@
+# Default repository maintainer fallback
+* @HaHaBlah
+
+# Tier 2 High-Risk Surfaces: Governance, CI, Build & Review Policy
+/.github/workflows/ @HaHaBlah
+/.github/CODEOWNERS @HaHaBlah
+/.github/SECURITY.md @HaHaBlah
+/AGENTS.md @HaHaBlah
+/REVIEW.md @HaHaBlah
+/wrangler.jsonc @HaHaBlah
+/package.json @HaHaBlah
+/package-lock.json @HaHaBlah
+/eslint.config.js @HaHaBlah
+/tsconfig.json @HaHaBlah
+
+# Tier 2 High-Risk Surfaces: Auth, Ingest, Config & Persistence
+/src/routes/auth.js @HaHaBlah
+/src/routes/inbound.js @HaHaBlah
+/src/core/config.js @HaHaBlah
+/src/core/settings.js @HaHaBlah
+/src/core/store.js @HaHaBlah

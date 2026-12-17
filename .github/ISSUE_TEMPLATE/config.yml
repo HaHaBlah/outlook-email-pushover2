@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/HaHaBlah/Email-Push-Notifications/security/advisories/new
+    about: Privately report security vulnerabilities (do not open a public issue).
+  - name: Setup & Deployment Guide
+    url: https://github.com/HaHaBlah/Email-Push-Notifications/blob/main/docs/DEPLOYMENT.md
+    about: Read setup, environment variable, self-hosting, and rollback docs before asking configuration questions.
+  - name: HTTP API & Webhook Reference
+    url: https://github.com/HaHaBlah/Email-Push-Notifications/blob/main/docs/API.md
+    about: Check authentication headers, ingest formats, and diagnostic endpoints.

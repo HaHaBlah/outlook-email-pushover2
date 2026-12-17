@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outlook-email-pushover2",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-16",
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV","id": "4ace90e3bc1a45778fe06573056ea368"
+    }
+  ],
+
+  "vars": {
+    "AI_MODELS": "cloudflare/auto,@cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/google/gemma-4-26b-a4b-it,@cf/meta/llama-3.1-8b-instruct",
+    "AI_GATEWAY_ID": "email-triage"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
