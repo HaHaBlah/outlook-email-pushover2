@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outlook-email-pushover2",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-16",
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV","id": "41efa144c58b44b99e67a1a5038af524"
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}

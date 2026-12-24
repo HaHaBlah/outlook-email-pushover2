@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outlook-email-pushover",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-16",
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS_KV"
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CONVERSATION_BUFFER_DO",
+        "class_name": "ConversationBufferDO"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ConversationBufferDO"]
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}

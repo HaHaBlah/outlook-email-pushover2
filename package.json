@@ -1,0 +1,52 @@
+{
+  "name": "outlook-email-pushover2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI email triage for Cloudflare Email Routing — pushes only urgent mail to Pushover.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js",
+    "./providers": "./src/providers/index.js",
+    "./notifiers": "./src/notifiers/index.js",
+    "./connectors": "./src/connectors/index.js",
+    "./app": "./src/app.js",
+    "./server": "./src/server.js",
+    "./worker": "./src/worker.js",
+    "./stores": "./src/core/store.js",
+    "./runtimes/vercel": "./src/runtimes/vercel.js",
+    "./runtimes/deno": "./src/runtimes/deno.js",
+    "./runtimes/cloudflare-do": "./src/runtimes/cloudflare-do-buffer.js"
+  },
+  "bin": {
+    "outlook-email-pushover": "./scripts/deploy-cloudflare.js"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETTINGS_KV": {
+        "description": "Stores triage settings, notification targets, and auto-generated setup tokens."
+      }
+    }
+  },
+  "scripts": {
+    "start": "node scripts/start-server.js",
+    "test": "node --test",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "quick-deploy": "node scripts/deploy-cloudflare.js",
+    "tail": "wrangler tail",
+    "secrets": "echo 'Run: npx wrangler secret put PUSHOVER_APP_TOKEN && npx wrangler secret put PUSHOVER_USER_KEY'",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "postal-mime": "^4.2.1"
+  }
+}

@@ -1,0 +1,47 @@
+name: Feature Request
+description: Propose a new AI provider, notification channel, rule capability, or improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing a feature, please review [`docs/PLAN.md`](https://github.com/HaHaBlah/Email-Push-Notifications/blob/main/docs/PLAN.md) (including the **Not doing** scope boundaries: no `send_email` notifiers, no Web Push PWA, and keeping `/settings` UI minimal while backend testing is in progress).
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - AI Provider (src/providers/)
+        - Notification Channel (src/notifiers/)
+        - Pre-Triage Rules / Pipeline (src/core/)
+        - HTTP API / Webhook Ingest (src/routes/)
+        - Deployment / Self-Hosting (src/server.js, wrangler.jsonc)
+        - Documentation / Governance
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow or pain point does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired behavior, configuration fields, or API changes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or Workarounds Considered
+      description: Have you considered existing generic webhooks, rules, or OpenAI-compatible base URLs?
+    validations:
+      required: false

@@ -1,0 +1,31 @@
+services:
+  email-triage:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      SQLITE_FILE: "/data/triage.sqlite"
+      ENABLE_CONVERSATION_BUFFER: "true"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
+      INGEST_TOKEN: "${INGEST_TOKEN:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+    volumes:
+      - triage_data:/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  triage_data:
+  ollama_data:

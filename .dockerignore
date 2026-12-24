@@ -1,0 +1,8 @@
+node_modules
+.git
+.wrangler
+.dev.vars
+data
+*.sqlite
+*.sqlite-*
+worker-configuration.d.ts

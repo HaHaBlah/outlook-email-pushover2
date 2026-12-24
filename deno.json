@@ -1,0 +1,11 @@
+{
+  "name": "outlook-email-pushover",
+  "exports": "./deno.js",
+  "imports": {
+    "postal-mime": "npm:postal-mime@^4.2.1"
+  },
+  "tasks": {
+    "start": "deno serve --allow-net --allow-env --unstable-kv deno.js",
+    "check": "deno check deno.js"
+  }
+}
